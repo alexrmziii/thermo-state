@@ -9,7 +9,6 @@ The "table" column is "A-2"/"A-2E" for temperature-table rows and
 critical point (vf = vg).
 """
 from pathlib import Path
-import numpy as np
 import pandas as pd
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -91,7 +90,7 @@ def vf_at_T(table, T):
     tmp_t = table["temperature"]
     return linear_interpolation(T, tmp_t["T"].to_numpy(), tmp_t["vf"].to_numpy())
 
-def vg_at_t(table, T):
+def vg_at_T(table, T):
     """Specific gas volume at temperature T."""
     tmp_t = table["temperature"]
     return linear_interpolation(T, tmp_t["T"].to_numpy(), tmp_t["vg"].to_numpy())
