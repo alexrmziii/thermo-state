@@ -24,7 +24,7 @@ def evaluate_curve(model, x_new, log_x = False):
     x_new = np.asarray(x_new, dtype = float)
     y_new = np.empty_like(x_new)
     for i, (x_low, x_high, coeffs) in enumerate(model):
-        if i == len(model) - 1:
+        if i == 0:
             in_piece = x_new <= x_high
         else:
             in_piece = (x_new > x_low) & (x_new <= x_high)

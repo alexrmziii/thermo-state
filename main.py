@@ -26,8 +26,7 @@ def ask_units():
 def ask_value(prompt):
     while True:
         try:
-            answer = float(input(prompt))
-            break
+            return float(input(prompt))
         except ValueError:
             print("Please enter a number.")
 
