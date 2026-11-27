@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from thermo_state.curves import isobar_tv, isotherm_pv
-from thermo_state.curves import fit_dome
+from thermo_state.fitting import fit_dome
 
 AXIS_LABELS = {
     "SI": {"P": "p [bar]", "T": "T [°C]", "v": "v [m^3/kg]"},
@@ -64,7 +64,7 @@ def plot_pv(ax, table, P1, T1, v1, state_name):
     add_state_box(ax, state_name)
 
     # 5. axes
-    ax.set(xscale = "log", y_scale = "log",
+    ax.set(xscale = "log", yscale = "log",
            xlim = (lim["v_min"], lim["v_max"]), ylim = (lim["P_min"], lim["P_max"]),
            xlabel = AXIS_LABELS[units]["v"], ylabel = AXIS_LABELS[units]["P"], title = "p-v diagram")
     ax.grid(True, alpha = 0.3)
@@ -104,5 +104,5 @@ def show_plots(table, P1, T1, v1, state_name):
 
     fig.suptitle(f"Water at p1 = {P1:g}, T1 = {T1:g}", fontweight = "bold")
     fig.tight_layout()
-    
+
     plt.show()

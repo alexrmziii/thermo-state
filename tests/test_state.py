@@ -2,9 +2,19 @@
 
 Will add more.
 """
+import numpy as np
 import pytest
+import matplotlib
+matplotlib.use("Agg") # prevents opening a new window
+import matplotlib.pyplot as plt
+
 from thermo_state.data import Tsat, load_table
 from thermo_state.state import COMPRESSED, SATURATED, SUPERHEATED, SUPERCRITICAL, find_state
+
+from thermo_state.curves import isobar_tv, isotherm_pv
+from thermo_state.data import load_table
+
+from thermo_state.plotting import plot_pv, plot_tv
 
 
 def test_tsat_matches_table():
@@ -35,14 +45,8 @@ def test_below_table_raises():
     with pytest.raises(ValueError):
         find_state(load_table("SI"), 0.001, 20)
 
+
 """Checks for the isotherm and isobar."""
-import numpy as np
-import pytest
-
-from thermo_state.curves import isobar_tv, isotherm_pv
-from thermo_state.data import load_table
-
-
 @pytest.mark.parametrize("T1", [20, 99.63, 200, 400])        # below and above T_crit
 def test_isotherm_runs(T1):
     v, P = isotherm_pv(load_table("SI"), T1, v_max=200, P_max=660)
@@ -59,3 +63,18 @@ def test_isobar_runs(P1):
 def test_isobar_flat_at_tsat():
     v, T = isobar_tv(load_table("SI"), 1.0, v_max=200, T_max=520)
     assert abs(T.max() - 520) < 1 and np.any(np.isclose(T, 99.63, atol=0.05))
+
+
+@pytest.mark.parametrize("units, P1, T1, v1, state", [
+    ("SI", 1.0, 20, 0.0010018, COMPRESSED),
+    ("SI", 250, 400, 0.0124, SUPERCRITICAL),
+    ("Imperial", 14.696, 300, 30.3, SUPERHEATED),
+])
+
+
+def test_plots_draw(units, P1, T1, v1, state):
+    table = load_table(units)
+    fig, (ax_pv, ax_tv) = plt.subplots(1, 2)
+    plot_pv(ax_pv, table, P1, T1, v1, state)
+    plot_tv(ax_tv, table, P1, T1, v1, state)
+    plt.close(fig)

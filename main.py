@@ -52,7 +52,11 @@ def main():
     table = load_table(units)
 
     # 3. finds the state of the water (and quality if saturated)
-    state = find_state(table, P1, T1)
+    try:
+        state = find_state(table, P1, T1)
+    except ValueError as error:
+        print(error)
+        return
     print("State of water:", state)
 
     x = None
