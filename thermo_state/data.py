@@ -45,6 +45,7 @@ def load_table(units):
         "T_crit": crit["T"],
         "P_crit": crit["P"],
         "v_crit": crit["vf"],
+        "units": units,
         "sat_tol": 0.5 if units == "SI" else 1.0,
         "R": GAS_CONSTANT[units],
         "T_conversion": T_CONVERSIONS[units],

@@ -63,7 +63,7 @@ def isobar_tv(table, P1, v_max, T_max, n = 100):
 
         return v, T
 
-    T_sat = T_sat(table, P1)
+    T_sat = Tsat(table, P1)
 
     # liquid: follows vf(T) from bottom to T_sat
     T_liquid = np.linspace(T_min, T_sat, n)
