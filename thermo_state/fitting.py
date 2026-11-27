@@ -35,6 +35,7 @@ def evaluate_curve(model, x_new, log_x = False):
 
     return y_new
 
+
 def fit_dome(x, vf, vg, breaks, v_crit, log_x = False, n = 300):
     """Fit both sides of the dome and return one continuous curve
     
