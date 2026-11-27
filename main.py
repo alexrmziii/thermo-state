@@ -2,10 +2,9 @@
 
 Run with:  python main.py
 """
-from thermo_state.data import load_table
+from thermo_state.data import load_table, Psat
 from thermo_state.plotting import show_plots
-from thermo_state.state import SATURATED
-from thermo_state.state import find_state
+from thermo_state.state import SATURATED, find_state, specific_volume
 
 UNIT_LABELS = {
     "SI": {"T": "°C", "P": "bar"},
@@ -57,11 +56,17 @@ def main():
     print("State of water:", state)
 
     x = None
+    P_plot = P1
     if state == SATURATED:
         x = ask_quality()
+        P_plot = Psat(table, T1)
+        print(f"Using p = {P_plot:.4g} (saturation pressure at T1)")
+
+    v1 = specific_volume(table, P1, T1, state, x)
+    print(f"Specific volume v1 = {v1:.4g}")    
 
     # 4. draws the p-v and T-v plots
-    show_plots(table, P1, T1, state)
+    show_plots(table, P_plot, T1, v1, state)
 
 
 if __name__ == "__main__":

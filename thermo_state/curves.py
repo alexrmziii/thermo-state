@@ -8,6 +8,7 @@ Lines are split by states:
 import numpy as np
 from thermo_state.data import Psat, Tsat, vf_at_T, vg_at_T
 
+
 def isotherm_pv(table, T1, v_max, P_max, n = 100):
     """Returns v and P arrays for the isotherm at temperature T1 (p-v diagram).
 

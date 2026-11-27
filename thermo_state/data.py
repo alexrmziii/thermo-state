@@ -75,6 +75,7 @@ def linear_interpolation(x, x_data, y_data):
     x1, y1 = x_data[high], y_data[high]
     return y0 + (x - x0) / (x1 - x0) * (y1 - y0)
 
+
 def Tsat(table, P):
     """Saturation temperature at pressure P."""
     pr_t = table["pressure"]
@@ -86,10 +87,12 @@ def Psat(table, T):
     tmp_t = table["temperature"]
     return linear_interpolation(T, tmp_t["T"].to_numpy(), tmp_t["P"].to_numpy())
 
+
 def vf_at_T(table, T):
     """Specific liquid volume at temperature T."""
     tmp_t = table["temperature"]
     return linear_interpolation(T, tmp_t["T"].to_numpy(), tmp_t["vf"].to_numpy())
+
 
 def vg_at_T(table, T):
     """Specific gas volume at temperature T."""
