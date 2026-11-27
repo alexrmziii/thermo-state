@@ -16,6 +16,7 @@ def isotherm_pv(table, T1, v_max, P_max, n = 100):
     R = table["R"]
     T_abs = T1 + table["T_conversion"]
 
+# above critical temperature: ideal gas assumption Pv = RT
     if T1 >= table["T_crit"]:
         v = np.geomspace(R * T_abs / P_max, v_max, n)
         return v, R * T_abs / v
@@ -24,9 +25,11 @@ def isotherm_pv(table, T1, v_max, P_max, n = 100):
     vf = vf_at_T(table, T1)
     vg = vg_at_T(table, T1)
 
+# liquid: vertical line at vf
     v_liquid = [vf, vf]
     P_liquid = [P_max, P_sat]
 
+# vapor: ideal gas at constant T, Pv = constant = Psat * vg
     v_vapor = np.geomspace(vg, v_max, n)
     P_vapor = P_sat * vg / v_vapor
 
@@ -46,6 +49,8 @@ def isobar_tv(table, P1, v_max, T_max, n = 100):
     T_min = table["temperature"]["T"].iloc[0]
     T_crit = table["T_crit"]
 
+# liquid up until T_crit, then ideal gas assumption above it; leaving a gap (NaN)
+# instead of a trying to fit approximations that don't meet
     if P1 >= table["P_crit"]:
         T_liquid = np.linspace(T_min, T_crit, n)
         v_liquid = [vf_at_T(table, T) for T in T_liquid]
@@ -60,15 +65,16 @@ def isobar_tv(table, P1, v_max, T_max, n = 100):
 
     T_sat = T_sat(table, P1)
 
-    # liquid
+    # liquid: follows vf(T) from bottom to T_sat
     T_liquid = np.linspace(T_min, T_sat, n)
     v_liquid = [vf_at_T(table, T) for T in T_liquid]
 
-    # vapor
+    # vapor: ideal gas at constant P; v is proportional to T (in K or R)
     vg = vg_at_T(table, T_sat)
     T_vapor = np.linspace(T_sat, T_max, n)
     v_vapor = vg * (T_vapor + conversion) / (T_sat + conversion)
 
+    # stops at the right edge of the plot
     keep = v_vapor <= v_max
     v = np.concatenate([v_liquid, v_vapor[keep]])
     T = np.concatenate([T_liquid, T_vapor[keep]])

@@ -1,6 +1,6 @@
 """Work out the state of water at the user's pressure p1 and temperature T1."""
 
-from thermo_state.data import Tsat, vf_at_T, vg_at_t
+from thermo_state.data import Tsat, vf_at_T, vg_at_T
 
 COMPRESSED = "COMPRESSED LIQUID"
 SATURATED = "SAT. LIQUID-VAPOR"
@@ -60,13 +60,13 @@ def specific_volume(table, P1, T1, state, x = None):
     if state == SATURATED:
         # v = vf + x(vg - vf)
         vf = vf_at_T(table, T1)
-        vg = vg_at_t(table, T1)
+        vg = vg_at_T(table, T1)
         return vf + x * (vg - vf)
 
     if state == SUPERHEATED and T1 < table["T_crit"]:
         # assumption: ideal gas along isobar starting from saturated vapor point
         T_sat = Tsat(table, P1)
-        vg = vg_at_t(table, T_sat)
+        vg = vg_at_T(table, T_sat)
         return vg * (T1 + conversion) / (T_sat + conversion)
 
     # supercritical or superheated above T_crit: ideal gas law, v = RT/P
