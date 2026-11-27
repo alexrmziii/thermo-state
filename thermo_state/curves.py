@@ -58,7 +58,7 @@ def isobar_tv(table, P1, v_max, T_max, n = 100):
         T_gas = np.linspace(T_crit, T_max, n)
         v_gas = R * (T_gas + conversion) / P1
 
-        v = np.concatenate([v_liquid], [np.nan], [v_gas])
+        v = np.concatenate([v_liquid, [np.nan], v_gas])
         T = np.concatenate([T_liquid, [np.nan], T_gas])
 
         return v, T
