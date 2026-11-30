@@ -1,4 +1,4 @@
-"""Project Thermo State: draw the vapor dome of water for a given p and T.
+"""Project Thermo State: draws the vapor dome of water for a given p and T.
 
 Run with:  python main.py
 """
@@ -13,9 +13,10 @@ UNIT_LABELS = {
 
 
 def ask_units():
-    answer = input("Which unit system are you using? (SI/Imperial)").strip().lower()
+    answer = input("Which units are you using? (SI/Imperial): ").strip().lower()
     while answer not in ["si", "imperial"]:
-        answer = input("Invalid input. Enter \"SI\" or \"Imperial\" (case-insensitive).").strip().lower()  
+        answer = input("Please type SI or Imperial: ").strip().lower()
+
     if answer == "si":
         return "SI"
     else:
@@ -31,27 +32,24 @@ def ask_value(prompt):
 
 
 def ask_quality():
-    """Asks for the quality x until a value between 0 and 1 is entered."""
     while True:
-        x = ask_value("Mixture is saturated. Enter a quality x (0 to 1): ")
+        x = ask_value("Water is a saturated mixture. Enter a quality x (0 to 1): ")
         if 0 <= x <= 1:
             return x
-        else:
-            print("Quality must be between 0 and 1.")
+        print("Quality has to be between 0 and 1.")
 
 
 def main():
-    # 1. gets the user input
+    # 1. user input
     units = ask_units()
     labels = UNIT_LABELS[units]
-    
     P1 = ask_value(f"Enter a pressure P1 [{labels['P']}]: ")
     T1 = ask_value(f"Enter a temperature T1 [{labels['T']}]: ")
-    
-    # 2. loads the saturated-water data
+
+    # 2. load the table for those units
     table = load_table(units)
 
-    # 3. finds the state of the water (and quality if saturated)
+    # 3. state of the water
     try:
         state = find_state(table, P1, T1)
     except ValueError as error:
@@ -59,17 +57,19 @@ def main():
         return
     print("State of water:", state)
 
+    # inside the dome P and T aren't independent, so we need the quality too.
+    # T1 can be up to 1% off Tsat, so plot at Psat(T1) to keep the point on the isotherm
     x = None
     P_plot = P1
     if state == SATURATED:
         x = ask_quality()
         P_plot = Psat(table, T1)
-        print(f"Using p = {P_plot:.4g} (saturation pressure at T1)")
+        print(f"Using p = {P_plot:.4g} {labels['P']} (saturation pressure at T1)")
 
     v1 = specific_volume(table, P1, T1, state, x)
-    print(f"Specific volume v1 = {v1:.4g}")    
+    print(f"Specific volume v1 = {v1:.4g}")
 
-    # 4. draws the p-v and T-v plots
+    # 4. plots
     show_plots(table, P_plot, T1, v1, state)
 
 
