@@ -6,8 +6,28 @@ import pandas as pd
 # Load the table
 # ---------------------------------------------------------------
 
-def load_table():
-    values = pd.read_csv("data/sat_water_SI.csv")
+# Everything that differs between the SI and Imperial (English) tables
+UNITS = {
+    "SI": {
+        "file": "data/sat_water_SI.csv",
+        "temp_table": "A-2", "press_table": "A-3",
+        "T_col": "T_C", "P_col": "P_bar", "vf_col": "vf_m3_per_kg", "vg_col": "vg_m3_per_kg",
+        "T": "°C", "P": "bar", "v": "m³/kg",
+        "abs_offset": 273.15,   # °C -> K
+    },
+    "Imperial": {
+        "file": "data/sat_water_English.csv",
+        "temp_table": "A-2E", "press_table": "A-3E",
+        "T_col": "T_F", "P_col": "P_psia", "vf_col": "vf_ft3_per_lb", "vg_col": "vg_ft3_per_lb",
+        "T": "°F", "P": "psia", "v": "ft³/lb",
+        "abs_offset": 459.67,   # °F -> °R
+    },
+}
+
+
+def load_table(units="SI"):
+    u = UNITS[units]
+    values = pd.read_csv(u["file"])
 
     T_temp = []
     P_temp = []
@@ -20,20 +40,23 @@ def load_table():
     vg_press = []
 
     for x in range(len(values)):
-        if values["table"][x] == "A-2":
-            T_temp.append(values["T_C"][x])
-            P_temp.append(values["P_bar"][x])
-            vf_temp.append(values["vf_m3_per_kg"][x])
-            vg_temp.append(values["vg_m3_per_kg"][x])
-        elif values["table"][x] == "A-3":
-            T_press.append(values["T_C"][x])
-            P_press.append(values["P_bar"][x])
-            vf_press.append(values["vf_m3_per_kg"][x])
-            vg_press.append(values["vg_m3_per_kg"][x])
+        if values["table"][x] == u["temp_table"]:
+            T_temp.append(values[u["T_col"]][x])
+            P_temp.append(values[u["P_col"]][x])
+            vf_temp.append(values[u["vf_col"]][x])
+            vg_temp.append(values[u["vg_col"]][x])
+        elif values["table"][x] == u["press_table"]:
+            T_press.append(values[u["T_col"]][x])
+            P_press.append(values[u["P_col"]][x])
+            vf_press.append(values[u["vf_col"]][x])
+            vg_press.append(values[u["vg_col"]][x])
 
     #dictionary
     table = {"temperature": {"T": np.array(T_temp), "P": np.array(P_temp), "vf": np.array(vf_temp), "vg": np.array(vg_temp)},
              "pressure": {"T": np.array(T_press), "P": np.array(P_press), "vf": np.array(vf_press), "vg": np.array(vg_press)}}
+
+    # unit labels and absolute-temperature offset, used by state.py and plotting.py
+    table["units"] = u
 
     #critical values
     table["T_crit"] = T_press[-1]
