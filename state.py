@@ -29,10 +29,6 @@ def find_state(table, P, T):
 # Estimated lines (finding v)
 # ---------------------------------------------------------------
 
-# Kelvin = °C + 273.15 (absolute temperature, used in the ideal-gas estimate)
-KELVIN_OFFSET = 273.15
-
-
 def superheated_volume(table, P, T):
     """Approximate v of superheated vapor at (P, T).
 
@@ -44,9 +40,12 @@ def superheated_volume(table, P, T):
 
     Check against the Week 2 slide table (1.5 bar, 200 °C):
         1.159 * (200 + 273.15) / (111.37 + 273.15) = 1.426 m³/kg   (table: 1.444)
+
+    The absolute offset is 273.15 for °C -> K, or 459.67 for °F -> °R.
     """
-    T_abs = T + KELVIN_OFFSET
-    Tsat_abs = Tsat(table, P) + KELVIN_OFFSET
+    offset = table["units"]["abs_offset"]
+    T_abs = T + offset
+    Tsat_abs = Tsat(table, P) + offset
     return vg_at_P(table, P) * T_abs / Tsat_abs
 
 

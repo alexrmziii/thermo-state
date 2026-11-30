@@ -25,14 +25,15 @@ def plot_pv(table, P1, T1, v1, state_name):
 
     # 3. Isotherm for T1 (curves.py)
     v_iso, P_iso = isotherm_pv(table, T1)
-    plt.semilogx(v_iso, P_iso, 'm-', label=f'Isotherm T1 = {T1} °C')
+    u = table["units"]
+    plt.semilogx(v_iso, P_iso, 'm-', label=f'Isotherm T1 = {T1} {u["T"]}')
 
     # 4. The point (P1, T1)
     plt.semilogx(v1, P1, 'mo', markersize=9, label='(P1, T1)')
 
     # 5. Labels, state of water, legend
-    plt.xlabel('Specific volume v [m³/kg]')
-    plt.ylabel('Pressure P [bar]')
+    plt.xlabel(f'Specific volume v [{u["v"]}]')
+    plt.ylabel(f'Pressure P [{u["P"]}]')
     plt.title(f'p-v diagram:  {state_name}')
     plt.legend()
     plt.grid(True)
@@ -58,14 +59,15 @@ def plot_tv(table, P1, T1, v1, state_name):
     else:
         T_top = 1.15 * table["T_crit"]
     v_bar, T_bar = isobar_tv(table, P1, T_top)
-    plt.semilogx(v_bar, T_bar, 'm-', label=f'Isobar P1 = {P1} bar')
+    u = table["units"]
+    plt.semilogx(v_bar, T_bar, 'm-', label=f'Isobar P1 = {P1} {u["P"]}')
 
     # 4. The point (P1, T1)
     plt.semilogx(v1, T1, 'mo', markersize=9, label='(P1, T1)')
 
     # 5. Labels, state of water, legend
-    plt.xlabel('Specific volume v [m³/kg]')
-    plt.ylabel('Temperature T [°C]')
+    plt.xlabel(f'Specific volume v [{u["v"]}]')
+    plt.ylabel(f'Temperature T [{u["T"]}]')
     plt.title(f'T-v diagram:  {state_name}')
     plt.legend()
     plt.grid(True)
