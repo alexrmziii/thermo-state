@@ -1,4 +1,4 @@
-""" Tests created by __. Checks to run once the functions are written:  python -m pytest
+""" Tests should run once the functions are written:  python -m pytest
 
 Will add more.
 """

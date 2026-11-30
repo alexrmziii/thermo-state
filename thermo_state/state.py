@@ -12,15 +12,13 @@ def find_state(table, P1, T1):
 
     Compare T1 with Tsat(P1):
         T1 < Tsat  ->  compressed liquid
-        T1 = Tsat  ->  saturated liquid-vapor   (use a small tolerance)
+        T1 = Tsat  ->  saturated liquid-vapor   (1% tolerance)
         T1 > Tsat  ->  superheated vapor
     """
 
     T_crit = table["T_crit"]
     P_crit = table["P_crit"]
 
-    # TODO: handle inputs above the critical point (no Tsat exists there)
-    # TODO: handle inputs outside the range of the tables
     P_min = table["pressure"]["P"].iloc[0]
     T_min = table["temperature"]["T"].iloc[0]
 
