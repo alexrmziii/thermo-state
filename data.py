@@ -3,24 +3,24 @@ import pandas as pd
 
 
 # ---------------------------------------------------------------
-# Load the table
+# Loads the thermo tables
 # ---------------------------------------------------------------
 
-# Everything that differs between the SI and Imperial (English) tables
+# all the units for the SI and Imperial tables
 UNITS = {
     "SI": {
         "file": "data/sat_water_SI.csv",
         "temp_table": "A-2", "press_table": "A-3",
         "T_col": "T_C", "P_col": "P_bar", "vf_col": "vf_m3_per_kg", "vg_col": "vg_m3_per_kg",
         "T": "°C", "P": "bar", "v": "m³/kg",
-        "abs_offset": 273.15,   # °C -> K
+        "t_offset": 273.15,   # °C -> K
     },
     "Imperial": {
         "file": "data/sat_water_English.csv",
         "temp_table": "A-2E", "press_table": "A-3E",
         "T_col": "T_F", "P_col": "P_psia", "vf_col": "vf_ft3_per_lb", "vg_col": "vg_ft3_per_lb",
         "T": "°F", "P": "psia", "v": "ft³/lb",
-        "abs_offset": 459.67,   # °F -> °R
+        "t_offset": 459.67,   # °F -> °R
     },
 }
 
@@ -51,14 +51,14 @@ def load_table(units="SI"):
             vf_press.append(values[u["vf_col"]][x])
             vg_press.append(values[u["vg_col"]][x])
 
-    #dictionary
+    # dictionary with all table values
     table = {"temperature": {"T": np.array(T_temp), "P": np.array(P_temp), "vf": np.array(vf_temp), "vg": np.array(vg_temp)},
              "pressure": {"T": np.array(T_press), "P": np.array(P_press), "vf": np.array(vf_press), "vg": np.array(vg_press)}}
 
     # unit labels and absolute-temperature offset, used by state.py and plotting.py
     table["units"] = u
 
-    #critical values
+    # critical values
     table["T_crit"] = T_press[-1]
     table["P_crit"] = P_press[-1]
     table["v_crit"] = vf_press[-1]

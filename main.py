@@ -1,14 +1,13 @@
 from data import load_table
-from state import find_state
+from state import find_state, saturated
 from plotting import show_plots
-
 
 # ---------------------------------------------------------------
 # Main program
 # ---------------------------------------------------------------
 
 def ask_number(prompt):
-    """Keep asking until the user types a valid number."""
+    # asks until the user types a valid number
     while True:
         try:
             return float(input(prompt))
@@ -17,7 +16,7 @@ def ask_number(prompt):
 
 
 def ask_units():
-    """Keep asking until the user picks SI or Imperial."""
+    # asks until the user picks SI or Imperial
     while True:
         choice = input("Units? Enter SI or Imperial: ").strip().lower()
         if choice == "si":
@@ -29,7 +28,7 @@ def ask_units():
 
 def main():
     # 1. Load the saturated-water tables in the chosen units
-    #    SI: °C, bar, m³/kg    Imperial: °F, psia, ft³/lb
+    #    SI: °C, bar, m^3/kg    Imperial: °F, psia, ft^3/lb
     table = load_table(ask_units())
     u = table["units"]
 
@@ -51,8 +50,14 @@ def main():
     state_name = find_state(table, P1, T1)
     print("State of water:", state_name)
 
+    x = None
+    if state_name == saturated:
+        x = ask_number("Enter the quality x (0 to 1): ")
+        while x < 0 or x > 1:
+            x = ask_number("Invalid input. x must be from 0 to 1: ")
+
     # 5. Draw the p-v and T-v plots
-    show_plots(table, P1, T1, state_name)
+    show_plots(table, P1, T1, state_name, x)
 
 
 if __name__ == "__main__":

@@ -73,9 +73,9 @@ def plot_tv(table, P1, T1, v1, state_name):
     plt.grid(True)
 
 
-def show_plots(table, P1, T1, state_name):
+def show_plots(table, P1, T1, state_name, x = None):
     """Create both plots side by side and show them."""
-    v1 = specific_volume(table, P1, T1, state_name)
+    v1 = specific_volume(table, P1, T1, state_name, x)
 
     plt.figure(figsize=(14, 6))
 

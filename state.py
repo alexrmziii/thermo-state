@@ -43,13 +43,13 @@ def superheated_volume(table, P, T):
 
     The absolute offset is 273.15 for °C -> K, or 459.67 for °F -> °R.
     """
-    offset = table["units"]["abs_offset"]
+    offset = table["units"]["t_offset"]
     T_abs = T + offset
     Tsat_abs = Tsat(table, P) + offset
     return vg_at_P(table, P) * T_abs / Tsat_abs
 
 
-def specific_volume(table, P1, T1, state_name):
+def specific_volume(table, P1, T1, state_name, x = None):
     """Pick the v used to place the point (P1, T1) on the plots."""
     if state_name == compressed:
         # Liquid is almost incompressible: v ≈ vf at the same temperature
@@ -58,9 +58,12 @@ def specific_volume(table, P1, T1, state_name):
     elif state_name == saturated:
         # Inside the dome P and T don't fix v (it can be anywhere from vf to vg).
         # We put the point in the visual middle of the line. The v-axis is
-        # logarithmic, so the middle is the geometric mean sqrt(vf * vg).
-        return np.sqrt(vf_at_P(table, P1) * vg_at_P(table, P1))
-
+        # logarithmic, so the middle is the mean sqrt(vf * vg).
+        vf = vf_at_P(table, P1)
+        vg = vg_at_P(table, P1)
+        if x is None:
+            return np.sqrt(vf * vg) # no quality -> point at middle
+        return vf + x * (vg - vf) # equation: v = vf + x(vg - vf)
     else:
         # Superheated: ideal-gas estimate starting from vg (see superheated_volume)
         return superheated_volume(table, P1, T1)
