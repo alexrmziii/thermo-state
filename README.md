@@ -19,7 +19,7 @@ Requires Python 3.9+.
 git clone https://github.com/<your-username>/thermo-state.git
 cd thermo-state
 pip install -r requirements.txt
-python thermo_state.py
+python main.py
 ```
 
 Run it from the repo root so it can find `data/sat_water_SI.csv`.
@@ -39,7 +39,12 @@ quadratic of ln(v), using points from both sides.
 
 | File | What goes in it |
 |---|---|
-| `thermo_state.py` | The whole program: loading the table, look-ups, state, curve fits, isotherm/isobar, plots, user input |
+| `main.py` | User input and the overall steps (run this) |
+| `data.py` | Load the CSV table; interpolation, Tsat(p), Psat(T), vf and vg look-ups |
+| `state.py` | State of water at (p₁, T₁) and the v used to place the point |
+| `fitting.py` | Curve-fitting methods from class; the vapor-dome fit |
+| `curves.py` | Isotherm (p–v) and isobar (T–v) |
+| `plotting.py` | The two plots |
 | `data/` | Saturated water tables as CSV (Moran, Tables A-2/A-3 and A-2E/A-3E) |
 
 ## Data
