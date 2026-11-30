@@ -1,3 +1,5 @@
+# Draws the p-v and T-v plots side by side (see docs/project_sketch.png)
+
 import matplotlib.pyplot as plt
 
 from state import specific_volume
@@ -8,6 +10,15 @@ from curves import isotherm_pv, isobar_tv
 # ---------------------------------------------------------------
 # Plotting
 # ---------------------------------------------------------------
+
+def draw_state_box(state_name):
+    """Show the state of the water in a box on the current plot."""
+    # (0.8, 0.45) means 80% of the way across and 45% of the way up,
+    # an empty spot to the right of the dome
+    plt.text(0.8, 0.45, state_name.upper(), transform=plt.gca().transAxes,
+             ha='center', color='m',
+             bbox=dict(facecolor='white', edgecolor='black'))
+
 
 def plot_pv(table, P1, T1, v1, state_name):
     """Draw the p-v diagram in the current subplot."""
@@ -34,7 +45,8 @@ def plot_pv(table, P1, T1, v1, state_name):
     # 5. Labels, state of water, legend
     plt.xlabel(f'Specific volume v [{u["v"]}]')
     plt.ylabel(f'Pressure P [{u["P"]}]')
-    plt.title(f'p-v diagram:  {state_name}')
+    plt.title('p-v diagram')
+    draw_state_box(state_name)
     plt.legend()
     plt.grid(True)
 
@@ -68,21 +80,26 @@ def plot_tv(table, P1, T1, v1, state_name):
     # 5. Labels, state of water, legend
     plt.xlabel(f'Specific volume v [{u["v"]}]')
     plt.ylabel(f'Temperature T [{u["T"]}]')
-    plt.title(f'T-v diagram:  {state_name}')
+    plt.title('T-v diagram')
+    draw_state_box(state_name)
     plt.legend()
     plt.grid(True)
 
 
 def show_plots(table, P1, T1, state_name, x = None):
     """Create both plots side by side and show them."""
+    # v of the user's point (state.py)
     v1 = specific_volume(table, P1, T1, state_name, x)
 
     plt.figure(figsize=(14, 6))
 
+    # left plot: p-v
     plt.subplot(1, 2, 1)
     plot_pv(table, P1, T1, v1, state_name)
 
+    # right plot: T-v
     plt.subplot(1, 2, 2)
     plot_tv(table, P1, T1, v1, state_name)
 
+    plt.tight_layout()
     plt.show()
