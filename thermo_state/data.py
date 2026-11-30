@@ -1,12 +1,4 @@
 """Loads the saturated-water CSV tables.
-
-CSV files (in the data/ folder):
-    sat_water_SI.csv        columns: table, T_C, P_bar,  vf_m3_per_kg,  vg_m3_per_kg,  ...
-    sat_water_English.csv   columns: table, T_F, P_psia, vf_ft3_per_lb, vg_ft3_per_lb, ...
-
-The "table" column is "A-2"/"A-2E" for temperature-table rows and
-"A-3"/"A-3E" for pressure-table rows. The last row of each table is the
-critical point (vf = vg).
 """
 from pathlib import Path
 import pandas as pd

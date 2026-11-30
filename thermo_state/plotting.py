@@ -1,4 +1,4 @@
-"""Draw the two plot windows: p-v and T-v (see docs/project_sketch.png)."""
+"""Draw the two plot windows: p-v and T-v."""
 import matplotlib.pyplot as plt
 import numpy as np
 
