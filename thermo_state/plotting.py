@@ -1,27 +1,28 @@
-"""Draw the two plot windows: p-v and T-v."""
+"""Draws the two plots: p-v and T-v."""
 import matplotlib.pyplot as plt
-import numpy as np
 
 from thermo_state.curves import isobar_tv, isotherm_pv
 from thermo_state.fitting import fit_dome
 
 AXIS_LABELS = {
     "SI": {"P": "p [bar]", "T": "T [°C]", "v": "v [m^3/kg]"},
-    "Imperial": {"P": "p [psia]", "T": "T [°F]", "v": "v [ft^3/lb]"}
+    "Imperial": {"P": "p [psia]", "T": "T [°F]", "v": "v [ft^3/lb]"},
 }
 
-# where the piecewise dome fit switches pieces (fitting.py)
+# where the dome fit switches to a new piece (see fitting.py)
+# picked by running check_breaks.py. The last piece is short on purpose,
+# v changes really fast near the critical point so it needs its own piece
 BREAKS = {
-    "SI": {"P": [10, 150], "T": [100, 300]},
-    "Imperial": {"P": [150, 2000], "T": [212, 570]},
+    "SI": {"P": [15, 90, 190], "T": [85, 190, 340]},
+    "Imperial": {"P": [200, 1300, 2750], "T": [212, 450, 680]},
 }
 
 
 def plot_limits(table, P1, T1, v1):
-    """Axis limits that fit both the dome and user's point"""
+    """Axis limits big enough for the dome and the user's point."""
     pres = table["pressure"]
     temp = table["temperature"]
-    T_low = temp["T"].min()
+    T_low = temp["T"][0]
 
     return {
         "v_min": min(temp["vf"].min(), v1) * 0.8,
@@ -34,45 +35,48 @@ def plot_limits(table, P1, T1, v1):
 
 
 def add_state_box(ax, state_name):
-    "Displays the state of water in a box at the bottom of the plot"
+    """Writes the state of the water in a box at the bottom of the plot."""
     ax.text(0.5, 0.04, state_name, transform = ax.transAxes, ha = "center", va = "bottom",
             color = "purple", fontweight = "bold",
             bbox = dict(facecolor = "white", edgecolor = "black", linewidth = 1.5))
 
 
 def plot_pv(ax, table, P1, T1, v1, state_name):
-    """Draws the p-v diagram on the axes ax."""
+    """Draws the p-v diagram on ax."""
     pres = table["pressure"]
     units = table["units"]
     lim = plot_limits(table, P1, T1, v1)
 
-    # 1. table data points
+    # table data
     ax.plot(pres["vf"], pres["P"], "x", color = "green", markersize = 5, label = "Table data")
     ax.plot(pres["vg"], pres["P"], "x", color = "green", markersize = 5)
 
-    # 2. best-fit vapor dome
+    # best fit dome
     v_dome, P_dome = fit_dome(pres["P"], pres["vf"], pres["vg"], BREAKS[units]["P"],
                               table["v_crit"], log_x = True)
     ax.plot(v_dome, P_dome, color = "red", label = "Best fit")
 
-    # 3. isotherm
+    # isotherm
     v_iso, P_iso = isotherm_pv(table, T1, lim["v_max"], lim["P_max"])
     ax.plot(v_iso, P_iso, color = "purple", label = f"Isotherm T1 = {T1:g}")
 
-    # 4. user's point and state
+    # user's point
     ax.plot(v1, P1, "o", color = "purple", markersize = 8, label = "(p1, T1)")
     add_state_box(ax, state_name)
 
-    # 5. axes
-    ax.set(xscale = "log", yscale = "log",
-           xlim = (lim["v_min"], lim["v_max"]), ylim = (lim["P_min"], lim["P_max"]),
-           xlabel = AXIS_LABELS[units]["v"], ylabel = AXIS_LABELS[units]["P"], title = "p-v diagram")
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(lim["v_min"], lim["v_max"])
+    ax.set_ylim(lim["P_min"], lim["P_max"])
+    ax.set_xlabel(AXIS_LABELS[units]["v"])
+    ax.set_ylabel(AXIS_LABELS[units]["P"])
+    ax.set_title("p-v diagram")
     ax.grid(True, alpha = 0.3)
     ax.legend(loc = "upper right", fontsize = 8)
 
 
 def plot_tv(ax, table, P1, T1, v1, state_name):
-    "Draws the T-v diagram on the axes ax"
+    """Draws the T-v diagram on ax."""
     temp = table["temperature"]
     units = table["units"]
     lim = plot_limits(table, P1, T1, v1)
@@ -80,29 +84,32 @@ def plot_tv(ax, table, P1, T1, v1, state_name):
     ax.plot(temp["vf"], temp["T"], "x", color = "green", markersize = 5, label = "Table data")
     ax.plot(temp["vg"], temp["T"], "x", color = "green", markersize = 5)
 
-    v_dome, T_dome = fit_dome(temp["T"], temp["vf"], temp["vg"], BREAKS[units]["T"], table["v_crit"])
+    v_dome, T_dome = fit_dome(temp["T"], temp["vf"], temp["vg"], BREAKS[units]["T"],
+                              table["v_crit"])
     ax.plot(v_dome, T_dome, color = "blue", label = "Best fit")
 
-    v_iso, T_iso = isobar_tv(table, P1, lim["v_max"], lim["T_max"])
-    ax.plot(v_iso, T_iso, color = "purple", label = f"Isobar p1 = {P1:g}")
+    v_bar, T_bar = isobar_tv(table, P1, lim["v_max"], lim["T_max"])
+    ax.plot(v_bar, T_bar, color = "purple", label = f"Isobar p1 = {P1:g}")
 
     ax.plot(v1, T1, "o", color = "purple", markersize = 8, label = "(p1, T1)")
     add_state_box(ax, state_name)
 
-    ax.set(xscale = "log",
-           xlim = (lim["v_min"], lim["v_max"]), ylim = (lim["T_min"], lim["T_max"]),
-           xlabel = AXIS_LABELS[units]["v"], ylabel = AXIS_LABELS[units]["T"], title = "T-v diagram")
+    ax.set_xscale("log")
+    ax.set_xlim(lim["v_min"], lim["v_max"])
+    ax.set_ylim(lim["T_min"], lim["T_max"])
+    ax.set_xlabel(AXIS_LABELS[units]["v"])
+    ax.set_ylabel(AXIS_LABELS[units]["T"])
+    ax.set_title("T-v diagram")
     ax.grid(True, alpha = 0.3)
     ax.legend(loc = "upper right", fontsize = 8)
 
 
 def show_plots(table, P1, T1, v1, state_name):
-    """Creates both plots and shows them"""
-    fig, (ax_pv, ax_tv) = plt.subplots(1, 2, figsize=(13, 6))
+    """Puts both plots side by side and shows them."""
+    fig, (ax_pv, ax_tv) = plt.subplots(1, 2, figsize = (13, 6))
     plot_pv(ax_pv, table, P1, T1, v1, state_name)
     plot_tv(ax_tv, table, P1, T1, v1, state_name)
 
     fig.suptitle(f"Water at p1 = {P1:g}, T1 = {T1:g}", fontweight = "bold")
     fig.tight_layout()
-
     plt.show()
