@@ -25,6 +25,9 @@ def quadratic_fit(x, y):
 
 
 def fit_curve(x, v, points_per_piece = 5):
+    # fits ln(v) instead of v: v changes ~200,000x across the table,
+    # but ln(v) changes smoothly, so the quadratics follow it much better
+    ln_v = np.log(v)
     n = len(x)
     pieces = []
 
@@ -40,7 +43,7 @@ def fit_curve(x, v, points_per_piece = 5):
         if first < 0:
             first = 0
 
-        a, b, c = quadratic_fit(x[first:end + 1], v[first:end + 1])
+        a, b, c = quadratic_fit(x[first:end + 1], ln_v[first:end + 1])
         pieces.append([x[start], x[end], a, b, c])
 
         start = end                              # next piece starts where this one ended
@@ -57,7 +60,7 @@ def evaluate_curve(model, x_new):
             a = piece[2]
             b = piece[3]
             c = piece[4]
-            return a * x_new**2 + b * x_new + c
+            return np.exp(a * x_new**2 + b * x_new + c)   # undo the ln to get v back
 
     print(f"{x_new} is outside the fitted range")
     exit()
