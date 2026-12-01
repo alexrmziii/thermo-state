@@ -89,7 +89,7 @@ def plot_tv(table, P1, T1, v1, state_name):
 
 
 def show_plots(table, P1, T1, state_name, x = None):
-    """Create both plots side by side and show them."""
+    # creates both plots side by side and shows them
     # v of the user's point (state.py)
     v1 = specific_volume(table, P1, T1, state_name, x)
 
