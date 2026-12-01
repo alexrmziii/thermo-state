@@ -11,7 +11,7 @@ compressed = "compressed liquid"
 saturated = "sat. liquid-vapor"
 superheated = "superheated vapor"
 
-margin_of_error = 0.1
+margin_of_error = 0.2
 
 
 def find_state(table, P, T):
