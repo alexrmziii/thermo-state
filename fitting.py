@@ -35,7 +35,7 @@ def fit_curve(x, v, points_per_piece = 5):
             end = n - 1
 
         # fits with points_per_piece points (the last piece borrows
-        # some earlier points so it still has enough to fit a quadratic).
+        # some earlier points so it still has enough to fit a quadratic)
         first = end - points_per_piece + 1
         if first < 0:
             first = 0
