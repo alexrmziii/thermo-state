@@ -3,7 +3,7 @@
 import matplotlib.pyplot as plt
 
 from state import specific_volume
-from fitting import dome_curve
+from fitting import fit_curve, curve_points
 from curves import isotherm_pv, isobar_tv
 
 
@@ -30,9 +30,11 @@ def plot_pv(table, P1, T1, v1, state_name):
     plt.semilogx(vf_data, P_data, 'g*', label='Table data')
     plt.semilogx(vg_data, P_data, 'g*')
 
-    # 2. Best-fit dome (fitting.py)
-    v_dome, P_dome = dome_curve(P_data, vf_data, vg_data)
-    plt.semilogx(v_dome, P_dome, 'r-', linewidth=2, label='Best fit (vapor dome)')
+    # 2. Best-fit dome (fitting.py): fit each side separately
+    P_liquid, v_liquid = curve_points(fit_curve(P_data, vf_data))   # liquid side
+    P_vapor, v_vapor = curve_points(fit_curve(P_data, vg_data))     # vapor side
+    plt.semilogx(v_liquid, P_liquid, 'r-', linewidth=2, label='Best fit (vapor dome)')
+    plt.semilogx(v_vapor, P_vapor, 'r-', linewidth=2)
 
     # 3. Isotherm for T1 (curves.py)
     v_iso, P_iso = isotherm_pv(table, T1)
@@ -61,9 +63,11 @@ def plot_tv(table, P1, T1, v1, state_name):
     plt.semilogx(vf_data, T_data, 'g*', label='Table data')
     plt.semilogx(vg_data, T_data, 'g*')
 
-    # 2. Best-fit dome (fitting.py)
-    v_dome, T_dome = dome_curve(T_data, vf_data, vg_data)
-    plt.semilogx(v_dome, T_dome, 'b-', linewidth=2, label='Best fit (vapor dome)')
+    # 2. Best-fit dome (fitting.py): fit each side separately
+    T_liquid, v_liquid = curve_points(fit_curve(T_data, vf_data))   # liquid side
+    T_vapor, v_vapor = curve_points(fit_curve(T_data, vg_data))     # vapor side
+    plt.semilogx(v_liquid, T_liquid, 'b-', linewidth=2, label='Best fit (vapor dome)')
+    plt.semilogx(v_vapor, T_vapor, 'b-', linewidth=2)
 
     # 3. Isobar for P1 (curves.py), drawn up to a bit above T1 or the critical point
     if T1 > table["T_crit"]:
