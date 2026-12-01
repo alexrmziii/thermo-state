@@ -18,8 +18,8 @@ pressure p₁ and a temperature T₁ for water. The program then
 Requires Python 3.9+.
 
 ```
-git clone https://github.com/alexrmziii/thermo-state1.git
-cd thermo-state1
+git clone https://github.com/alexrmziii/thermo-state.git
+cd thermo-state
 pip install -r requirements.txt
 python main.py
 ```
@@ -38,7 +38,7 @@ Every input is asked again until it is valid:
 ## How the state is decided
 
 T₁ is compared with Tsat(p₁), found by linear interpolation in the tables. If T₁ is within
-0.1° of Tsat it counts as a saturated liquid-vapor mixture; below that it is compressed liquid,
+0.2° of Tsat it counts as a saturated liquid-vapor mixture; below that it is compressed liquid,
 above it superheated vapor.
 
 ## Placing the point
