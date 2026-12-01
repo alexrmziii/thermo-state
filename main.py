@@ -32,7 +32,7 @@ def ask_units():
 
 
 def main():
-    # 1. Load the saturated-water tables in the chosen units
+    # 1. loads the saturated-water tables in the chosen units
     #    SI: °C, bar, m^3/kg    Imperial: °F, psia, ft^3/lb
     table = load_table(ask_units())
     u = table["units"]
@@ -41,17 +41,17 @@ def main():
     P_crit = table["P_crit"]
     T_min = table["temperature"]["T"][0]
 
-    # 2. Pressure: must be inside the tables and below the critical point
+    # 2. pressure: must be inside the tables and below the critical point
     P1 = ask_number(f"Enter a pressure P1 [{u['P']}] ({P_min} to {P_crit}): ")
     while P1 < P_min or P1 >= P_crit:
         P1 = ask_number(f"Invalid. P1 must be from {P_min} up to (not including) {P_crit}: ")
 
-    # 3. Temperature: can't be below the lowest table temperature
+    # 3. temperature: can't be below the lowest table temperature
     T1 = ask_number(f"Enter a temperature T1 [{u['T']}] (at least {T_min}): ")
     while T1 < T_min:
         T1 = ask_number(f"Invalid. T1 must be at least {T_min}: ")
 
-    # 4. Find the state of the water
+    # 4. finds the state of the water
     state_name = find_state(table, P1, T1)
     print("State of water:", state_name)
 
@@ -61,7 +61,7 @@ def main():
         while x < 0 or x > 1:
             x = ask_number("Invalid input. x must be from 0 to 1: ")
 
-    # 5. Draw the p-v and T-v plots
+    # 5. draws the p-v and T-v plots
     show_plots(table, P1, T1, state_name, x)
 
 

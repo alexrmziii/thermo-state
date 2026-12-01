@@ -78,12 +78,12 @@ def load_table(units="SI"):
 
 def linear_interpolation(x, x_data, y_data):
     """Find y at x by drawing a straight line between the two closest table rows."""
-    # stop if x is not inside the table
+    # stops if x is not inside the table
     if x < x_data[0] or x > x_data[-1]:
         print(f"{x} is outside the table range")
         exit()
 
-    # find the two rows x falls between, then interpolate
+    # finds the two rows x falls between, then interpolate
     for i in range(len(x_data) - 1):
         if x >= x_data[i] and x <= x_data[i + 1]:
             x_1 = x_data[i]
@@ -94,18 +94,14 @@ def linear_interpolation(x, x_data, y_data):
 
 
 def P_lookup(table, P, column):
-    """Look up a column at pressure P.
-
-    Uses the pressure table, but switches to the temperature table for
-    pressures lower than the pressure table starts at.
-    """
+    # finds a column at pressure P
     if P >= table["pressure"]["P"][0]:
         return linear_interpolation(P, table["pressure"]["P"], table["pressure"][column])
     else:
         return linear_interpolation(P, table["temperature"]["P"], table["temperature"][column])
 
 
-# Small look-up functions used by state.py and curves.py
+# small look-up functions used by state.py and curves.py
 
 def Tsat(table, P):
     # saturation temperature at pressure P

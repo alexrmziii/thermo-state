@@ -3,7 +3,7 @@ import numpy as np
 def quadratic_fit(x, y):
     n = len(x)
 
-    # Summations
+    # summations
     x4_sum = np.sum(x**4)
     x3_sum = np.sum(x**3)
     x2_sum = np.sum(x**2)
@@ -12,19 +12,19 @@ def quadratic_fit(x, y):
     xy_sum = np.sum(x * y)
     y_sum = np.sum(y)
 
-    # A matrix and b vector
+    # a matrix and b vector
     Amat = np.array([
         [x4_sum, x3_sum, x2_sum],
         [x3_sum, x2_sum, x_sum],
         [x2_sum, x_sum, n]])
     b_vec = np.array([x2y_sum, xy_sum, y_sum])
 
-    # Solve for a, b, c
+    # solve for a, b, c
     coeffs = np.linalg.solve(Amat, b_vec)
     return coeffs[0], coeffs[1], coeffs[2]
 
 
-def fit_curve(x, v, points_per_piece=5):
+def fit_curve(x, v, points_per_piece = 5):
     n = len(x)
     pieces = []
 
@@ -34,7 +34,7 @@ def fit_curve(x, v, points_per_piece=5):
         if end > n - 1:                          # don't run past the end of the table
             end = n - 1
 
-        # Always fit with points_per_piece points (the last piece borrows
+        # fits with points_per_piece points (the last piece borrows
         # some earlier points so it still has enough to fit a quadratic).
         first = end - points_per_piece + 1
         if first < 0:
@@ -49,7 +49,7 @@ def fit_curve(x, v, points_per_piece=5):
 
 
 def evaluate_curve(model, x_new):
-    """Evaluate the fitted model at one value x_new. Returns v."""
+    # evaluates the fitted model at one value x_new.
     for piece in model:
         x_start = piece[0]
         x_end = piece[1]
@@ -64,7 +64,7 @@ def evaluate_curve(model, x_new):
 
 
 def curve_points(model, points_per_piece=30):
-    """Return smooth x and v arrays along the whole fitted curve (for plotting)."""
+    # returns smooth x and v arrays along the whole fitted curve (for plotting)
     x_list = []
     v_list = []
     for piece in model:
