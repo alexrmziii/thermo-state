@@ -28,7 +28,7 @@ UNITS = {
 
 
 def load_table(units="SI"):
-    """Read the CSV file and split it into the temperature and pressure tables."""
+    # read the CSV file and split it into the temperature and pressure tables
     u = UNITS[units]
     values = pd.read_csv(u["file"])
 
@@ -77,7 +77,7 @@ def load_table(units="SI"):
 # ---------------------------------------------------------------
 
 def linear_interpolation(x, x_data, y_data):
-    """Find y at x by drawing a straight line between the two closest table rows."""
+    # find y at x by drawing a straight line between the two closest table rows.
     # stops if x is not inside the table
     if x < x_data[0] or x > x_data[-1]:
         print(f"{x} is outside the table range")
