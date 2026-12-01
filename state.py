@@ -32,14 +32,11 @@ def find_state(table, P, T):
 def superheated_volume(table, P, T):
     # approximates v of superheated vapor at (P, T).
 
-    # the saturated tables don't cover superheated vapor, so we start from
+    # the saturated tables don't cover superheated vapor, so we're starting from
     # vg at this pressure and treat the vapor as an ideal gas (Pv = RT)
 
     # at constant P, v is proportional to absolute temperature:
     # v = vg(P) * T_abs / Tsat_abs(P)
-
-    # checks against the Week 2 slide table (1.5 bar, 200 °C):
-    #    1.159 * (200 + 273.15) / (111.37 + 273.15) = 1.426 m³/kg   (table: 1.444)
 
     # the absolute offset is 273.15 for °C -> K, or 459.67 for °F -> °R.
     
@@ -50,9 +47,9 @@ def superheated_volume(table, P, T):
 
 
 def specific_volume(table, P1, T1, state_name, x = None):
-    """Pick the v used to place the point (P1, T1) on the plots."""
+    # picks the v used to place the point (P1, T1) on the plots
     if state_name == compressed:
-        # liquid is almost incompressible: v ≈ vf at the same temperature
+        # liquid is almost incompressible: v ~ vf at the same temperature
         return vf_at_T(table, T1)
 
     elif state_name == saturated:

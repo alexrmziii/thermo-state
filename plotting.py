@@ -13,9 +13,6 @@ from curves import isotherm_pv, isobar_tv
 
 def draw_state_box(state_name):
     # shows the state of the water in a box on the current plot
-
-    # (0.8, 0.45) means 80% of the way across and 45% of the way up,
-    # an empty spot to the right of the dome
     plt.text(0.8, 0.45, state_name.upper(), transform=plt.gca().transAxes,
              ha='center', color='m',
              bbox=dict(facecolor='white', edgecolor='black'))
