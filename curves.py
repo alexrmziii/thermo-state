@@ -42,10 +42,6 @@ def isotherm_pv(table, T1):
 
 
 def isobar_tv(table, P1, T_top):
-    """Return v and T arrays for the isobar at pressure P1 (T-v diagram).
-
-    T_top: highest temperature to draw the vapor part up to.
-    """
     T_lowest = table["temperature"]["T"][0]
     T_sat = Tsat(table, P1)
 
