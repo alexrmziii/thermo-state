@@ -8,7 +8,7 @@ import pandas as pd
 # Loads the thermo tables
 # ---------------------------------------------------------------
 
-# all the units for the SI and Imperial tables
+# all the units for the SI and English tables
 UNITS = {
     "SI": {
         "file": "data/sat_water_SI.csv",
@@ -17,7 +17,7 @@ UNITS = {
         "T": "°C", "P": "bar", "v": "m³/kg",
         "t_offset": 273.15,   # °C -> K
     },
-    "Imperial": {
+    "English": {
         "file": "data/sat_water_English.csv",
         "temp_table": "A-2E", "press_table": "A-3E",
         "T_col": "T_F", "P_col": "P_psia", "vf_col": "vf_ft3_per_lb", "vg_col": "vg_ft3_per_lb",

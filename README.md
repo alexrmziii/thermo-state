@@ -2,7 +2,7 @@
 
 Draws the vapor dome of water on a **p–v** and a **T–v** diagram.
 
-The user picks **SI** (°C, bar, m³/kg) or **Imperial** (°F, psia, ft³/lb) units, then enters a
+The user picks **SI** (°C, bar, m³/kg) or **English** (°F, psia, ft³/lb) units, then enters a
 pressure p₁ and a temperature T₁ for water. The program then
 
 1. finds the state of the water (compressed liquid, saturated liquid-vapor, or superheated vapor),
@@ -31,9 +31,9 @@ Run it from the repo root so it can find the CSV files in `data/`.
 The first prompt picks the unit system. Everything after that (prompts, limits, plot labels)
 uses the chosen units.
 
-| | SI | Imperial |
+| | SI | English |
 |---|---|---|
-| Type at the prompt | `SI` | `Imperial` |
+| Type at the prompt | `SI` | `English` |
 | Temperature T | °C | °F |
 | Pressure p | bar | psia |
 | Specific volume v | m³/kg | ft³/lb |
@@ -48,7 +48,7 @@ the code works the same for both systems.
 
 ## Example runs
 
-| State | SI input (p₁, T₁) | Imperial input (p₁, T₁) |
+| State | SI input (p₁, T₁) | English input (p₁, T₁) |
 |---|---|---|
 | Compressed liquid | 10 bar, 150 °C | 100 psia, 300 °F |
 | Saturated liquid-vapor (then enter x, e.g. 0.5) | 10 bar, 179.9 °C | 100 psia, 327.86 °F |
@@ -58,9 +58,9 @@ the code works the same for both systems.
 
 Every input is asked again until it is valid:
 
-| Input | Rule | SI | Imperial |
+| Input | Rule | SI | English |
 |---|---|---|---|
-| Units | `SI` or `Imperial`, any capitalization | | |
+| Units | `SI` or `English`, any capitalization | | |
 | p₁ | a number from the lowest table pressure up to (not including) the critical pressure | 0.00611 to 220.9 bar | 0.0886 to 3203.6 psia |
 | T₁ | a number no lower than the lowest table temperature | at least 0.01 °C | at least 32 °F |
 | x | a number from 0 to 1 (only asked when saturated) | | |
@@ -68,7 +68,7 @@ Every input is asked again until it is valid:
 ## How the state is decided
 
 T₁ is compared with Tsat(p₁), found by linear interpolation in the tables. If T₁ is within
-0.2° of Tsat (0.2 °C in SI, 0.2 °F in Imperial) it counts as a saturated liquid-vapor mixture;
+0.2° of Tsat (0.2 °C in SI, 0.2 °F in English) it counts as a saturated liquid-vapor mixture;
 below that it is compressed liquid, above it superheated vapor.
 
 ## Placing the point
@@ -79,12 +79,12 @@ The plots need the specific volume v at (p₁, T₁):
 - **Saturated:** v = vf + x(vg − vf), using the quality the user enters.
 - **Superheated:** the tables only cover saturation, so the vapor is treated as an ideal gas.
   At constant pressure, v grows with absolute temperature: v = vg(p₁) · T_abs / Tsat_abs
-  (K for SI, °R for Imperial). Checks against the superheated tables:
+  (K for SI, °R for English). Checks against the superheated tables:
 
   | | Input | Estimate | Table |
   |---|---|---|---|
   | SI | 1.5 bar, 200 °C | 1.426 m³/kg | 1.444 m³/kg |
-  | Imperial | 14.7 psia, 300 °F | 30.30 ft³/lb | 30.52 ft³/lb |
+  | English | 14.7 psia, 300 °F | 30.30 ft³/lb | 30.52 ft³/lb |
 
 ## Fitting the dome
 
@@ -96,7 +96,7 @@ both unit systems. Largest error at a table row:
 | | Away from the critical point | Last few rows near the critical point |
 |---|---|---|
 | SI | about 3% | up to about 9% |
-| Imperial | about 2% | up to about 10% |
+| English | about 2% | up to about 10% |
 
 Near the critical point v changes almost vertically, which a quadratic can't follow exactly.
 
@@ -107,7 +107,7 @@ The v-axis on both plots is logarithmic so the whole dome is visible.
 | File | What goes in it |
 |---|---|
 | `main.py` | User input, input checks, and the overall steps (run this) |
-| `data.py` | Load the CSV table in SI or Imperial units; interpolation, Tsat(p), Psat(T), vf and vg look-ups |
+| `data.py` | Load the CSV table in SI or English units; interpolation, Tsat(p), Psat(T), vf and vg look-ups |
 | `state.py` | State of water at (p₁, T₁) and the v used to place the point |
 | `fitting.py` | Curve-fitting methods from class; the vapor-dome fit |
 | `curves.py` | Isotherm (p–v) and isobar (T–v) |
@@ -118,10 +118,10 @@ The v-axis on both plots is logarithmic so the whole dome is visible.
 
 `data/sat_water_SI.csv` and `data/sat_water_English.csv` each hold the temperature
 table and the pressure table; the `table` column says which one a row is from
-(A-2/A-3 in the SI file, A-2E/A-3E in the Imperial file). Both files have the same
+(A-2/A-3 in the SI file, A-2E/A-3E in the English file). Both files have the same
 columns with unit suffixes:
 
-| SI column | Imperial column |
+| SI column | English column |
 |---|---|
 | `T_C` | `T_F` |
 | `P_bar` | `P_psia` |
@@ -135,7 +135,7 @@ the book.
 - Superheated volumes use an ideal-gas estimate, not superheated tables (about 1% off at
   1.5 bar, 200 °C and 14.7 psia, 300 °F; less accurate at high pressure).
 - The saturated state needs T₁ within 0.2° of Tsat. The same 0.2 is used for °C and °F,
-  so it is a little stricter in Imperial (0.2 °F ≈ 0.11 °C).
+  so it is a little stricter in English (0.2 °F ≈ 0.11 °C).
 - The dome fit is least accurate right at the critical point.
 
 ## Working together

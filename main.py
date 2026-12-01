@@ -21,19 +21,19 @@ def ask_number(prompt):
 
 
 def ask_units():
-    # asks until the user picks SI or Imperial
+    # asks until the user picks SI or English
     while True:
-        choice = input("Units? Enter SI or Imperial: ").strip().lower()
+        choice = input("Units? Enter SI or English: ").strip().lower()
         if choice == "si":
             return "SI"
-        if choice == "imperial":
-            return "Imperial"
-        print("Please enter SI or Imperial.")
+        if choice == "english":
+            return "English"
+        print("Please enter SI or English.")
 
 
 def main():
     # 1. loads the saturated-water tables in the chosen units
-    #    SI: °C, bar, m^3/kg    Imperial: °F, psia, ft^3/lb
+    #    SI: °C, bar, m^3/kg    English: °F, psia, ft^3/lb
     table = load_table(ask_units())
     u = table["units"]
 
