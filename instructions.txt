@@ -1,4 +1,5 @@
-1. Open the thermo-state folder itself in an editor (VS Code, PyCharm, etc.)
-2. Install the libraries once: pip install -r requirements.txt
-3. Run main.py
-4. Enter the specified values
+1. Extract Thermo State.zip
+2. Open the thermo-state folder itself in an editor (VS Code, PyCharm, etc.)
+3. Install the libraries once: pip install -r requirements.txt
+4. Run main.py
+5. Enter the requested values
