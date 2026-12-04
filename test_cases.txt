@@ -1,0 +1,89 @@
+PROJECT THERMO STATE - TEST CASES
+=================================
+
+Saturation rule used by the program: T1 within 0.2 degrees of Tsat(P1)
+counts as a saturated mixture.
+
+
+1. STATE DETERMINATION - SI UNITS
+---------------------------------
+#    Inputs (units, P1, T1, x)       Expected state       Why                                  Result
+1.1  SI, 1 bar, 20 C                 compressed liquid    20 C < Tsat(1 bar) = 99.63 C          Pass
+1.2  SI, 1 bar, 99.63 C, x = 0.5     sat. liquid-vapor    T1 = Tsat(1 bar)                      Pass
+1.3  SI, 1 bar, 200 C                superheated vapor    200 C > Tsat(1 bar)                   Pass
+1.4  SI, 10 bar, 179.9 C, x = 0.9    sat. liquid-vapor    T1 = Tsat(10 bar) = 179.9 C           Pass
+1.5  SI, 50 bar, 600 C               superheated vapor    above the critical temperature        Pass
+
+
+2. STATE DETERMINATION - ENGLISH UNITS
+--------------------------------------
+#    Inputs (units, P1, T1, x)           Expected state       Why                              Result
+2.1  English, 14.696 psia, 70 F          compressed liquid    70 F < Tsat(1 atm) = 212 F        Pass
+2.2  English, 14.696 psia, 212 F, x=0.5  sat. liquid-vapor    boiling at 1 atm                  Pass
+2.3  English, 150 psia, 358.48 F, x=0.5  sat. liquid-vapor    Tsat(150 psia), Table A-3E        Pass
+2.4  English, 500 psia, 800 F            superheated vapor    above Tsat(500 psia)              Pass
+
+
+3. SATURATION TOLERANCE (0.2 degrees) - SI, 1 bar, Tsat = 99.63 C
+-----------------------------------------------------------------
+#    T1         Difference from Tsat   Expected state       Result
+3.1  99.5 C     0.13  (inside 0.2)     sat. liquid-vapor    Pass
+3.2  99.0 C     0.63  (below)          compressed liquid    Pass
+3.3  100.0 C    0.37  (above)          superheated vapor    Pass
+
+
+4. EDGES OF THE TABLES
+----------------------
+#    Inputs                           Expected state       Why                                   Result
+4.1  SI, 0.00611 bar, 0.01 C, x=0.5   sat. liquid-vapor    triple point, first row of Table A-2   Pass
+4.2  SI, 220 bar, 373.9 C, x=0.5      sat. liquid-vapor    just below the critical point          Pass
+
+
+5. INPUT VALIDATION (program should ask again, not crash)
+---------------------------------------------------------
+#    Input typed                      Expected behaviour                                  Result
+5.1  Units: kelvin                    "Please enter SI or English." then asks again        Pass
+5.2  Pressure: abc                    "Please enter a number." then asks again             Pass
+5.3  Pressure: 0 (SI)                 rejected: must be from 0.00611 up to 220.9           Pass
+5.4  Pressure: 300 (SI)               rejected: above the critical pressure                Pass
+5.5  Pressure: 220.9 (SI)             rejected: the critical pressure itself is excluded   Pass
+5.6  Temperature: 0 (SI)              rejected: must be at least 0.01 C                    Pass
+5.7  Quality: 1.5                     rejected: x must be from 0 to 1                      Pass
+5.8  Quality: -0.1                    rejected: x must be from 0 to 1                      Pass
+5.9  Pressure: nan                    "Please enter a real number." then asks again       Pass
+5.10 Pressure: inf                    "Please enter a real number." then asks again       Pass
+5.11 Temperature: nan                 "Please enter a real number." then asks again       Pass
+5.12 Temperature: inf                 "Please enter a real number." then asks again       Pass
+5.13 Quality: nan                     "Please enter a real number." then asks again       Pass
+5.14 Quality: inf                     "Please enter a real number." then asks again       Pass
+
+Note on 5.9 to 5.14: Python's float() accepts "nan" and "inf", and every
+range check is False for nan. An earlier version accepted these inputs
+(nan pressure crashed the program); ask_number now rejects any value that
+is not finite (math.isfinite).
+
+
+6. TABLE LOOK-UPS AND SPECIFIC VOLUME (function checks, SI unless noted)
+------------------------------------------------------------------------
+#    Function call                                  Program gives        Reference                  Result
+6.1  Tsat(1 bar)                                    99.63 C              Table A-3: 99.63 C         Pass
+6.2  Tsat(1.25 bar)  (between table rows)           105.515 C            hand interpolation         Pass
+6.3  Tsat(10 bar)                                   179.9 C              Table A-3: 179.9 C         Pass
+6.4  Psat(100 C)                                    1.014 bar            Table A-2: 1.014 bar       Pass
+6.5  Tsat(14.696 psia)  (English)                   211.99 F             212 F                      Pass
+6.6  v, compressed: 1 bar, 20 C                     0.0010018 m3/kg      vf(20 C), Table A-2        Pass
+6.7  v, saturated: 10 bar, x = 0                    0.0011273 m3/kg      vf, Table A-3              Pass
+6.8  v, saturated: 10 bar, x = 1                    0.1944 m3/kg         vg, Table A-3              Pass
+6.9  v, saturated: 1 bar, x = 0.5                   0.8475 m3/kg         vf + 0.5(vg - vf)          Pass
+6.10 v, superheated: 1 bar, 200 C                   2.150 m3/kg          Table A-4: 2.172 (1.0%)    Pass*
+6.11 v, superheated: 10 bar, 250 C                  0.2245 m3/kg         Table A-4: 0.2327 (3.5%)   Pass*
+6.12 v, superheated: 14.696 psia, 300 F (English)   30.31 ft3/lb         Table A-4E: 30.53 (0.7%)   Pass*
+
+* The superheated volume uses an ideal-gas estimate from the saturated
+  tables, so a small difference from Table A-4 is expected. The error
+  grows at higher pressures.
+
+
+SUMMARY
+-------
+40 test cases: all pass.
