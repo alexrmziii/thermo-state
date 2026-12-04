@@ -1,3 +1,4 @@
-1. Open folder in editor (VScode, Pycharm, etc.)
-2. Run main.py
-3. Input specified values
+1. Open the thermo-state folder itself in an editor (VS Code, PyCharm, etc.)
+2. Install the libraries once: pip install -r requirements.txt
+3. Run main.py
+4. Enter the specified values
