@@ -76,8 +76,7 @@ def linear_interpolation(x, x_data, y_data):
     # find y at x by drawing a straight line between the two closest table rows.
     # stops if x is not inside the table
     if x < x_data[0] or x > x_data[-1]:
-        print(f"{x} is outside the table range")
-        exit()
+        raise ValueError(f"{x} is outside the table range ({x_data[0]} to {x_data[-1]})")
 
     # finds the two rows x falls between, then interpolate
     for i in range(len(x_data) - 1):

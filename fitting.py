@@ -63,8 +63,7 @@ def evaluate_curve(model, x_new):
             c = piece[4]
             return np.exp(a * x_new**2 + b * x_new + c)   # undo the ln to get v back
 
-    print(f"{x_new} is outside the fitted range")
-    exit()
+    raise ValueError(f"{x_new} is outside the fitted range")
 
 
 def curve_points(model, points_per_piece=30):
