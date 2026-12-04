@@ -2,6 +2,7 @@
 # Asks for a pressure and temperature of water, finds its state,
 # and draws the p-v and T-v diagrams.
 
+import math
 from data import load_table
 from state import find_state, saturated
 from plotting import show_plots
@@ -11,9 +12,13 @@ def ask_number(prompt):
     # asks until the user types a valid number
     while True:
         try:
-            return float(input(prompt))
+            value = float(input(prompt))
         except ValueError:
             print("Please enter a number.")
+            continue
+        if math.isfinite(value):
+            return value
+        print("Please enter a real number.")
 
 
 def ask_units():
