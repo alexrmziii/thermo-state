@@ -48,16 +48,16 @@ def isobar_tv(table, P1, T_top):
     v_list = []
     T_list = []
 
-    # Liquid part
+    # liquid part
     for T in np.linspace(T_lowest, T_sat, N_POINTS):
         v_list.append(vf_at_T(table, T))
         T_list.append(T)
 
-    # 2. saturated part
+    # saturated part
     v_list.append(vg_at_P(table, P1))
     T_list.append(T_sat)
 
-    # 3. Superheated vapor section
+    # superheated vapor part
     for T in np.linspace(T_sat, T_top, N_POINTS):
         v_list.append(superheated_volume(table, P1, T))
         T_list.append(T)

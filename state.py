@@ -1,11 +1,8 @@
-import numpy as np
+# Finds the state of the water vapor
 
+import numpy as np
 from data import Tsat, vf_at_P, vg_at_P, vf_at_T
 
-
-# ---------------------------------------------------------------
-# Decide the state
-# ---------------------------------------------------------------
 
 compressed = "compressed liquid"
 saturated = "sat. liquid-vapor"
@@ -25,20 +22,15 @@ def find_state(table, P, T):
         return superheated
 
 
-# ---------------------------------------------------------------
-# Estimated lines (finding v)
-# ---------------------------------------------------------------
-
 def superheated_volume(table, P, T):
     # approximates v of superheated vapor at (P, T).
 
-    # the saturated tables don't cover superheated vapor, so we're starting from
-    # vg at this pressure and treat the vapor as an ideal gas (Pv = RT)
+    # starting from vg at this pressure and treat the vapor as an ideal gas (Pv = RT)
 
     # at constant P, v is proportional to absolute temperature:
     # v = vg(P) * T_abs / Tsat_abs(P)
 
-    # the absolute offset is 273.15 for °C -> K, or 459.67 for °F -> °R.
+    # the absolute offset is 273.15 for °C to K, or 459.67 for °F to °R.
     
     offset = table["units"]["t_offset"]
     T_abs = T + offset
@@ -47,7 +39,7 @@ def superheated_volume(table, P, T):
 
 
 def specific_volume(table, P1, T1, state_name, x = None):
-    # picks the v used to place the point (P1, T1) on the plots
+    # picks the v used to place (P1, T1) on the plots
     if state_name == compressed:
         # liquid is almost incompressible: v ~ vf at the same temperature
         return vf_at_T(table, T1)
@@ -57,11 +49,11 @@ def specific_volume(table, P1, T1, state_name, x = None):
 
         # we put the point in the visual middle of the line
         
-        # The v-axis is logarithmic, so the middle is the mean sqrt(vf * vg).
+        # The v-axis is logarithmic so the middle is the mean sqrt(vf * vg).
         vf = vf_at_P(table, P1)
         vg = vg_at_P(table, P1)
         if x is None:
-            return np.sqrt(vf * vg) # no quality -> point at middle
+            return np.sqrt(vf * vg) # no quality then point at middle
         return vf + x * (vg - vf) # equation: v = vf + x(vg - vf)
     else:
         # superheated: ideal-gas estimate starting from vg (see superheated_volume)

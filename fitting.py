@@ -1,6 +1,7 @@
 import numpy as np
 
 def quadratic_fit(x, y):
+    # from lecture
     n = len(x)
 
     # summations
@@ -25,7 +26,7 @@ def quadratic_fit(x, y):
 
 
 def fit_curve(x, v, points_per_piece = 5):
-    # fits ln(v) instead of v: v changes ~200,000x across the table,
+    # fits ln(v) instead of v, v changes a lot (almost 200000x) across the table,
     # but ln(v) changes smoothly, so the quadratics follow it much better
     ln_v = np.log(v)
     n = len(x)
@@ -52,7 +53,7 @@ def fit_curve(x, v, points_per_piece = 5):
 
 
 def evaluate_curve(model, x_new):
-    # evaluates the fitted model at one value x_new.
+    # evaluates the fitted model at x_new
     for piece in model:
         x_start = piece[0]
         x_end = piece[1]

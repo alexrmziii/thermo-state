@@ -1,15 +1,11 @@
 # Project Thermo State
 # Asks for a pressure and temperature of water, finds its state,
 # and draws the p-v and T-v diagrams.
-# Run with:  python main.py
 
 from data import load_table
 from state import find_state, saturated
 from plotting import show_plots
 
-# ---------------------------------------------------------------
-# Main program
-# ---------------------------------------------------------------
 
 def ask_number(prompt):
     # asks until the user types a valid number

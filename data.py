@@ -4,25 +4,21 @@ import numpy as np
 import pandas as pd
 
 
-# ---------------------------------------------------------------
-# Loads the thermo tables
-# ---------------------------------------------------------------
-
 # all the units for the SI and English tables
 UNITS = {
     "SI": {
         "file": "data/sat_water_SI.csv",
         "temp_table": "A-2", "press_table": "A-3",
         "T_col": "T_C", "P_col": "P_bar", "vf_col": "vf_m3_per_kg", "vg_col": "vg_m3_per_kg",
-        "T": "°C", "P": "bar", "v": "m³/kg",
-        "t_offset": 273.15,   # °C -> K
+        "T": "°C", "P": "bar", "v": "m^3/kg",
+        "t_offset": 273.15,   # °C to K
     },
     "English": {
         "file": "data/sat_water_English.csv",
         "temp_table": "A-2E", "press_table": "A-3E",
         "T_col": "T_F", "P_col": "P_psia", "vf_col": "vf_ft3_per_lb", "vg_col": "vg_ft3_per_lb",
-        "T": "°F", "P": "psia", "v": "ft³/lb",
-        "t_offset": 459.67,   # °F -> °R
+        "T": "°F", "P": "psia", "v": "ft^3/lb",
+        "t_offset": 459.67,   # °F to °R
     },
 }
 
