@@ -24,8 +24,6 @@ pip install -r requirements.txt
 python main.py
 ```
 
-Run it from the repo root so it can find the CSV files in `data/`.
-
 ## Units
 
 The first prompt picks the unit system. Everything after that (prompts, limits, plot labels)
@@ -128,7 +126,11 @@ columns with unit suffixes:
 | `vf_m3_per_kg`, `vg_m3_per_kg` | `vf_ft3_per_lb`, `vg_ft3_per_lb` |
 
 `vf` in the SI file is in m³/kg (the book prints vf × 10³). Values are as printed in
-the book.
+the book, except the critical-point rows: the book's temperature and pressure tables round
+the critical point differently (374.14 °C vs 374.1 °C; 705.4 °F, 3204 psia vs 705.44 °F,
+3203.6 psia), so the last row of both tables uses the pressure-table values. Otherwise an
+input just below the critical point would fall between the two tables and crash the look-ups.
+The last English row also has vg = vf = 0.05053 ft³/lb (at the critical point they are equal).
 
 ## Limitations
 

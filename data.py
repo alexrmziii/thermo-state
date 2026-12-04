@@ -1,7 +1,12 @@
 # Loads the saturated water tables and looks up values from them
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
+
+# folder this file is in, so the CSV files are found from any working folder
+HERE = Path(__file__).parent
 
 
 # all the units for the SI and English tables
@@ -26,7 +31,7 @@ UNITS = {
 def load_table(units="SI"):
     # read the CSV file and split it into the temperature and pressure tables
     u = UNITS[units]
-    values = pd.read_csv(u["file"])
+    values = pd.read_csv(HERE / u["file"])
 
     # lists for the temperature table (A-2)
     T_temp = []
