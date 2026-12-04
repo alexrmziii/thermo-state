@@ -24,13 +24,9 @@ def find_state(table, P, T):
 
 def superheated_volume(table, P, T):
     # approximates v of superheated vapor at (P, T).
-
     # starting from vg at this pressure and treat the vapor as an ideal gas (Pv = RT)
-
     # at constant P, v is proportional to absolute temperature:
     # v = vg(P) * T_abs / Tsat_abs(P)
-
-    # the absolute offset is 273.15 for °C to K, or 459.67 for °F to °R.
     
     offset = table["units"]["t_offset"]
     T_abs = T + offset
@@ -46,9 +42,6 @@ def specific_volume(table, P1, T1, state_name, x = None):
 
     elif state_name == saturated:
         # inside the dome P and T don't fix v (it can be anywhere from vf to vg)
-
-        # we put the point in the visual middle of the line
-        
         # The v-axis is logarithmic so the middle is the mean sqrt(vf * vg).
         vf = vf_at_P(table, P1)
         vg = vg_at_P(table, P1)
