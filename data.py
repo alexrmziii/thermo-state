@@ -73,12 +73,10 @@ def load_table(units="SI"):
     return table
 
 
-# ---------------------------------------------------------------
 # Interpolation and saturation look-ups
-# ---------------------------------------------------------------
 
 def linear_interpolation(x, x_data, y_data):
-    # find y at x by drawing a straight line between the two closest table rows.
+    # find y at x by drawing a straight line between the two closest table rows
     # stops if x is not inside the table
     if x < x_data[0] or x > x_data[-1]:
         raise ValueError(f"{x} is outside the table range ({x_data[0]} to {x_data[-1]})")
