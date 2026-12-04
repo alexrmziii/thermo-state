@@ -7,9 +7,7 @@ from fitting import fit_curve, curve_points
 from curves import isotherm_pv, isobar_tv
 
 
-# ---------------------------------------------------------------
 # Plotting
-# ---------------------------------------------------------------
 
 def draw_state_box(state_name):
     # shows the state of the water in a box on the current plot
@@ -24,25 +22,25 @@ def plot_pv(table, P1, T1, v1, state_name):
     vf_data = table["pressure"]["vf"]
     vg_data = table["pressure"]["vg"]
 
-    # 1. table data points (pressure table)
+    # table data points (pressure table)
     plt.semilogx(vf_data, P_data, 'g*', label='Table data')
     plt.semilogx(vg_data, P_data, 'g*')
 
-    # 2. best-fit dome (fitting.py): fit each side separately
+    # best-fit dome (fitting.py): fit each side separately
     P_liquid, v_liquid = curve_points(fit_curve(P_data, vf_data))   # liquid side
     P_vapor, v_vapor = curve_points(fit_curve(P_data, vg_data))     # vapor side
     plt.semilogx(v_liquid, P_liquid, 'r-', linewidth=2, label='Best fit (vapor dome)')
     plt.semilogx(v_vapor, P_vapor, 'r-', linewidth=2)
 
-    # 3. isotherm for T1 (curves.py)
+    # isotherm for T1 (curves.py)
     v_iso, P_iso = isotherm_pv(table, T1)
     u = table["units"]
     plt.semilogx(v_iso, P_iso, 'm-', label=f'Isotherm T1 = {T1} {u["T"]}')
 
-    # 4. the point (P1, T1)
+    # the point (P1, T1)
     plt.semilogx(v1, P1, 'mo', markersize=9, label='(P1, T1)')
 
-    # 5. labels, state of water, legend
+    # labels, state of water, legend
     plt.xlabel(f'Specific volume v [{u["v"]}]')
     plt.ylabel(f'Pressure P [{u["P"]}]')
     plt.title('p-v diagram')
@@ -57,17 +55,17 @@ def plot_tv(table, P1, T1, v1, state_name):
     vf_data = table["temperature"]["vf"]
     vg_data = table["temperature"]["vg"]
 
-    # 1. table data points (temperature table)
+    # table data points (temperature table)
     plt.semilogx(vf_data, T_data, 'g*', label='Table data')
     plt.semilogx(vg_data, T_data, 'g*')
 
-    # 2. best-fit dome (fitting.py): fit each side separately
+    # best-fit dome (fitting.py): fit each side separately
     T_liquid, v_liquid = curve_points(fit_curve(T_data, vf_data))   # liquid side
     T_vapor, v_vapor = curve_points(fit_curve(T_data, vg_data))     # vapor side
     plt.semilogx(v_liquid, T_liquid, 'b-', linewidth=2, label='Best fit (vapor dome)')
     plt.semilogx(v_vapor, T_vapor, 'b-', linewidth=2)
 
-    # 3. isobar for P1 (curves.py), drawn up to a bit above T1 or the critical point
+    # isobar for P1 (curves.py), drawn up to a bit above T1 or the critical point
     if T1 > table["T_crit"]:
         T_top = 1.15 * T1
     else:
@@ -76,10 +74,10 @@ def plot_tv(table, P1, T1, v1, state_name):
     u = table["units"]
     plt.semilogx(v_bar, T_bar, 'm-', label=f'Isobar P1 = {P1} {u["P"]}')
 
-    # 4. the point (P1, T1)
+    # the point (P1, T1)
     plt.semilogx(v1, T1, 'mo', markersize=9, label='(P1, T1)')
 
-    # 5. labels, state of water, legend
+    # labels, state of water, legend
     plt.xlabel(f'Specific volume v [{u["v"]}]')
     plt.ylabel(f'Temperature T [{u["T"]}]')
     plt.title('T-v diagram')
